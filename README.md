@@ -56,12 +56,16 @@ Purple Merit Technologies is a comprehensive logistics management system designe
 
 2. **Install backend dependencies**
    ```bash
-   cd backend
-   npm install
+   # Install all dependencies
+   npm run install:all
+   
+   # Or install backend only
+   npm run install:backend
    ```
 
 3. **Database Setup**
    ```bash
+   cd backend
    # Create PostgreSQL database
    createdb purplemerit_db
    
@@ -73,15 +77,19 @@ Purple Merit Technologies is a comprehensive logistics management system designe
    ```
 
 4. **Environment Configuration**
-   Create a `.env` file in the backend directory (see Environment Variables section)
+   ```bash
+   cd backend
+   cp .env.example .env
+   # Edit .env file with your actual database credentials and JWT secret
+   ```
 
 5. **Start Backend Server**
    ```bash
-   # Development mode
-   npm run dev
+   # From project root - Development mode
+   npm run dev:backend
    
-   # Production mode
-   npm start
+   # Or from backend directory
+   cd backend && npm run dev
    ```
 
    The API will be available at `http://localhost:5000`
@@ -90,21 +98,69 @@ Purple Merit Technologies is a comprehensive logistics management system designe
 
 1. **Install frontend dependencies**
    ```bash
-   cd frontend
-   npm install
+   # From project root
+   npm run install:frontend
+   
+   # Or from frontend directory
+   cd frontend && npm install
    ```
 
 2. **Start Development Server**
    ```bash
-   npm run dev
+   # From project root
+   npm run dev:frontend
+   
+   # Or from frontend directory
+   cd frontend && npm run dev
    ```
 
    The application will be available at `http://localhost:5173`
 
 3. **Build for Production**
    ```bash
+   cd frontend
    npm run build
    ```
+
+## Running the Application
+
+### Development Mode (Separate Terminals)
+
+**Terminal 1 - Backend:**
+```bash
+npm run dev:backend
+```
+
+**Terminal 2 - Frontend:**
+```bash
+npm run dev:frontend
+```
+
+### Alternative: Run from individual directories
+
+**Backend (Terminal 1):**
+```bash
+cd backend
+npm run dev
+```
+
+**Frontend (Terminal 2):**
+```bash
+cd frontend
+npm run dev
+```
+
+### Production Mode
+
+**Backend:**
+```bash
+npm run start:backend
+```
+
+**Frontend (after building):**
+```bash
+npm run start:frontend
+```
 
 ## Environment Variables
 
